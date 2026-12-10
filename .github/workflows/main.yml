@@ -75,7 +75,7 @@ jobs:
           rm -rf third-party/openssl
           mv openssl-${{ inputs.openssl_version }} third-party/openssl
 
-      - name: Build OpenSSL for Android
+            - name: Build OpenSSL for Android
         working-directory: td/example/android
         env:
           ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
@@ -84,11 +84,8 @@ jobs:
           CMAKE_BUILD_PARALLEL_LEVEL: "2"
         run: |
           chmod +x build-openssl.sh
-          if [ "${{ inputs.abi }}" = "all" ]; then
-            ./build-openssl.sh
-          else
-            ./build-openssl.sh ${{ inputs.abi }}
-          fi
+          ./build-openssl.sh
+
 
       - name: Build TDLib for Android
         working-directory: td/example/android
